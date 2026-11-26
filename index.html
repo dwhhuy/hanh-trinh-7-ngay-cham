@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#7b5cf0">
+<title>Chạm để thay đổi – Hành trình 7 ngày chạm</title>
+<style>
+:root{--ink:#2b2350;--muted:#6b6590;--bg1:#eaf3ff;--bg2:#fdeef6;--violet:#7b5cf0;--pink:#ef4f8a;--yellow:#ffd45c;--green:#22b07d;--red:#e65a5a;--line:#e7e2f7;--r:22px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,'Noto Sans',sans-serif;color:var(--ink);background:linear-gradient(160deg,var(--bg1),var(--bg2));min-height:100vh;-webkit-text-size-adjust:100%}
+.wrap{max-width:520px;margin:0 auto;padding:18px 16px calc(40px + env(safe-area-inset-bottom))}
+button{font-family:inherit;cursor:pointer;border:0}
+.hidden{display:none!important}
+/* home */
+.hero{text-align:center;padding:10px 6px 4px}
+.kicker{display:inline-block;background:#fff;border:2px solid var(--line);color:var(--violet);font-weight:700;font-size:12px;padding:5px 12px;border-radius:99px;letter-spacing:.3px}
+.hero h1{margin:12px 0 4px;font-size:30px;line-height:1.15;font-weight:800}
+.hero h1 .a{color:var(--violet)} .hero h1 .b{color:var(--pink)}
+.hero p{margin:6px 0 0;color:var(--muted);font-size:15px}
+.ribbon{margin:14px auto 0;background:var(--pink);color:#fff;font-weight:700;font-size:14px;padding:9px 16px;border-radius:14px;display:inline-block;box-shadow:0 6px 0 #c93a70}
+.flow{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:14px}
+.flow span{background:#fff;border:2px solid var(--line);border-radius:99px;padding:5px 10px;font-size:12px;font-weight:800;color:var(--violet)}
+.prog{background:#fff;border-radius:var(--r);padding:14px 16px;margin:18px 0 14px;border:2px solid var(--line)}
+.prog .row{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:14px}
+.bar{height:12px;background:#efeafd;border-radius:99px;margin-top:9px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--violet),var(--pink));border-radius:99px;transition:width .5s}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{background:#fff;border-radius:var(--r);padding:14px 12px 12px;text-align:left;border:2px solid var(--line);position:relative;box-shadow:0 5px 0 var(--line);transition:transform .12s}
+.tile:active{transform:translateY(3px);box-shadow:0 2px 0 var(--line)}
+.no{font-size:12px;font-weight:800;color:#fff;background:var(--pink);padding:3px 9px;border-radius:99px;display:inline-block}
+.tile .ic{font-size:32px;margin:8px 0 4px;line-height:1}
+.tile .t{font-weight:700;font-size:15px;line-height:1.25;color:var(--ink)}
+.tile .m{font-size:12px;color:var(--violet);font-weight:700;margin-top:4px}
+.tile .done{position:absolute;top:10px;right:10px;width:26px;height:26px;border-radius:50%;background:var(--green);color:#fff;font-weight:800;display:grid;place-items:center;font-size:14px}
+.tile.is-done{border-color:#bfe9d7;box-shadow:0 5px 0 #bfe9d7}
+.tile.wide{grid-column:1/-1;display:flex;gap:14px;align-items:center}
+.tile.wide .ic{margin:0;font-size:40px}
+.finishBtn{grid-column:1/-1;background:linear-gradient(90deg,var(--violet),var(--pink));color:#fff;font-weight:800;font-size:16px;padding:15px;border-radius:18px;box-shadow:0 6px 0 #5a3fc4}
+.note{text-align:center;color:var(--muted);font-size:12.5px;margin:18px 0 0;line-height:1.6}
+/* day */
+.top{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.back{background:#fff;border:2px solid var(--line);width:42px;height:42px;border-radius:14px;font-size:20px;color:var(--ink);font-weight:700}
+.media{margin-left:auto;background:#fff;border:2px solid var(--line);border-radius:99px;padding:6px 12px;font-size:13px;font-weight:800;color:var(--violet)}
+.panel{background:#fff;border-radius:26px;padding:20px 16px;border:2px solid var(--line);box-shadow:0 8px 24px rgba(91,63,196,.08)}
+.badge{width:76px;height:76px;border-radius:24px;display:grid;place-items:center;font-size:42px;margin:0 auto 8px;background:linear-gradient(140deg,#fff3c4,#ffe0ee)}
+.panel h2{text-align:center;margin:0 0 4px;font-size:22px;font-weight:800}
+.prodname{text-align:center;font-size:13px;font-weight:800;color:var(--pink);margin-bottom:6px}
+.mission{text-align:center;color:var(--muted);font-size:14.5px;margin:0 0 14px;line-height:1.45}
+.stepper{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:0 0 16px}
+.stepper div{text-align:center;font-size:11px;font-weight:800;padding:7px 2px;border-radius:12px;background:#f3f0fb;color:#a59fc4;letter-spacing:.3px}
+.stepper div.on{background:var(--violet);color:#fff}
+.stepper div.ok{background:#e3f6ee;color:var(--green)}
+.block{margin-top:18px;animation:pop .35s ease}
+.btitle{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:800;letter-spacing:.6px;color:var(--violet);text-transform:uppercase;margin-bottom:10px}
+.btitle i{font-style:normal;background:var(--violet);color:#fff;border-radius:8px;padding:2px 8px}
+.bubble{background:#f4f0ff;border-radius:18px;padding:14px 16px;font-weight:600;font-size:15.5px;line-height:1.45;margin-bottom:12px}
+.opts{display:grid;gap:10px}
+.opt{background:#fff;border:2px solid var(--line);border-radius:16px;padding:12px 13px;text-align:left;font-size:15px;font-weight:600;color:var(--ink);line-height:1.4;display:flex;gap:10px;align-items:flex-start}
+.opt .k{flex:none;width:28px;height:28px;border-radius:9px;background:#efeafd;color:var(--violet);font-weight:800;display:grid;place-items:center;font-size:14px}
+.opt.sel{border-color:var(--violet);background:#f6f3ff}
+.opt.right{border-color:var(--green);background:#eafaf3}.opt.right .k{background:var(--green);color:#fff}
+.opt.wrong{border-color:#f3b4b4;background:#fff3f3}.opt.wrong .k{background:var(--red);color:#fff}
+.opt:disabled{cursor:default}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pill{padding:13px 8px;border-radius:16px;font-weight:800;font-size:14.5px;color:#fff}
+.pill.dk{background:var(--red);box-shadow:0 5px 0 #b94242}.pill.bd{background:var(--green);box-shadow:0 5px 0 #178660}
+.pill:disabled{opacity:.45}
+.fb{margin-top:12px;border-radius:16px;padding:12px 14px;font-size:14.5px;line-height:1.5;animation:pop .35s ease}
+.fb.ok{background:#e7f8f0;border:2px solid #b8ebd3}.fb.try{background:#fff4e5;border:2px solid #ffd9a8}
+.fb b{display:block;margin-bottom:3px}
+@keyframes pop{from{transform:scale(.97);opacity:0}to{transform:none;opacity:1}}
+.learn{background:linear-gradient(135deg,#fff8dc,#ffe9f2);border-radius:18px;padding:14px 16px;font-size:14.5px;line-height:1.55}
+.learn h4{margin:0 0 6px;font-size:15px}
+.learn ul{margin:6px 0 0;padding-left:20px}
+.next{width:100%;margin-top:12px;padding:12px;border-radius:16px;font-weight:800;font-size:15px;background:#fff;border:2px solid var(--violet);color:var(--violet)}
+.cta{width:100%;margin-top:18px;padding:15px;border-radius:18px;font-weight:800;font-size:16px;color:#fff;background:var(--violet);box-shadow:0 6px 0 #5a3fc4}
+.cta:disabled{opacity:.35;box-shadow:none}
+.cta.pink{background:var(--pink);box-shadow:0 6px 0 #c93a70}
+.ghost{width:100%;margin-top:10px;padding:12px;border-radius:16px;font-weight:700;font-size:15px;background:#fff;border:2px solid var(--line);color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chip{background:#fff;border:2px solid var(--line);border-radius:99px;padding:10px 14px;font-weight:600;font-size:14.5px;color:var(--ink)}
+.chip.sel{background:var(--violet);border-color:var(--violet);color:#fff}
+/* flipbook */
+.book{perspective:1200px}
+.page{background:#fffdf6;border:2px solid #eadfc4;border-radius:6px 18px 18px 6px;box-shadow:inset 10px 0 18px -12px rgba(0,0,0,.25),0 6px 16px rgba(0,0,0,.08);padding:14px;min-height:300px;transform-origin:left center}
+.page.flip{animation:flip .55s ease}
+@keyframes flip{0%{transform:rotateY(0)}50%{transform:rotateY(-80deg);opacity:.4}51%{transform:rotateY(80deg);opacity:.4}100%{transform:rotateY(0);opacity:1}}
+.cover{background:linear-gradient(135deg,var(--violet),var(--pink));color:#fff;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border:0}
+.cover .big{font-size:30px;font-weight:900;line-height:1.15}
+.pgno{font-size:12px;color:#a08a5a;font-weight:700;text-align:right}
+.ill{display:block;width:100%;height:auto;border-radius:12px;background:#eef6ff;margin:6px 0 10px}
+.quote{font-weight:700;font-size:16px;line-height:1.45;margin-bottom:12px}
+/* player */
+.player{border-radius:18px;overflow:hidden;background:#111;position:relative}
+.player svg{display:block;width:100%;height:auto}
+.cap{position:absolute;left:10px;right:10px;bottom:40px;background:rgba(20,16,45,.85);color:#fff;font-size:14px;font-weight:600;line-height:1.4;padding:8px 10px;border-radius:10px;text-align:center}
+.ctrl{display:flex;align-items:center;gap:10px;padding:8px 10px;background:#1c1830}
+.ctrl button{background:var(--pink);color:#fff;width:34px;height:34px;border-radius:50%;font-size:15px;font-weight:800}
+.ctrl .pb{flex:1;height:6px;background:#3a3458;border-radius:9px;overflow:hidden}.ctrl .pb i{display:block;height:100%;width:0;background:var(--yellow)}
+.ctrl span{color:#ccc;font-size:12px;font-weight:700;min-width:36px;text-align:right}
+.bigplay{position:absolute;inset:0;bottom:50px;display:grid;place-items:center;background:rgba(0,0,0,.25)}
+.bigplay b{width:70px;height:70px;border-radius:50%;background:var(--pink);color:#fff;display:grid;place-items:center;font-size:28px;box-shadow:0 8px 20px rgba(0,0,0,.3)}
+/* infographic */
+.info{background:linear-gradient(160deg,#fff,#f5f1ff);border:2px solid var(--line);border-radius:20px;padding:16px}
+.info h3{margin:0;font-size:19px;font-weight:900;color:var(--violet);text-align:center}
+.info .sub{text-align:center;font-size:13px;color:var(--muted);margin:2px 0 12px}
+.igrid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.itile{background:#fff;border:2px solid var(--line);border-radius:16px;padding:10px 4px 8px;text-align:center;font-size:13px;font-weight:700;color:var(--ink);position:relative}
+.itile .e{font-size:30px;display:block;margin-bottom:4px}
+.itile .st{display:block;font-size:11px;font-weight:800;margin-top:4px;color:#a59fc4}
+.itile.s1{border-color:var(--green);background:#eafaf3}.itile.s1 .st{color:var(--green)}
+.itile.s2{border-color:var(--yellow);background:#fff8dc}.itile.s2 .st{color:#b8860b}
+.ipoints{display:grid;gap:8px}
+.ipoint{display:flex;gap:10px;align-items:center;background:#fff;border-radius:14px;padding:10px 12px;font-size:14px;font-weight:600;line-height:1.35;opacity:0;animation:pop .4s ease forwards}
+.ipoint .n{flex:none;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-size:18px;background:#f3f0fb}
+.steps4{display:grid;gap:8px}
+.s4{display:flex;gap:10px;align-items:flex-start;background:#fff;border:2px solid var(--line);border-radius:16px;padding:11px 12px;text-align:left;width:100%;color:var(--ink)}
+.s4 .n{flex:none;width:34px;height:34px;border-radius:50%;background:var(--violet);color:#fff;font-weight:900;display:grid;place-items:center}
+.s4 .h{font-weight:800;font-size:15px}.s4 .d{font-size:13.5px;color:var(--muted);margin-top:3px;line-height:1.4}
+.s4.open{border-color:var(--violet);background:#f8f6ff}
+/* comic */
+.comic{display:grid;gap:8px}
+.cpanel{border:3px solid #222;border-radius:10px;overflow:hidden;background:#fff;position:relative}
+.cpanel svg{display:block;width:100%;height:auto}
+.cpanel.sayson svg{margin-top:46px}
+.cpanel .says{position:absolute;left:8px;right:8px;top:8px;background:#fff;border:2px solid #222;border-radius:14px;padding:6px 10px;font-size:13.5px;font-weight:700;line-height:1.35}
+.cpanel .nar{position:absolute;left:0;right:0;bottom:0;background:#ffd45c;font-size:12.5px;font-weight:700;padding:5px 10px}
+/* card maker */
+.swatches{display:flex;gap:10px;margin-bottom:12px}
+.sw{width:46px;height:46px;border-radius:14px;border:3px solid #fff;box-shadow:0 0 0 2px var(--line)}
+.sw.sel{box-shadow:0 0 0 3px var(--violet)}
+/* 16px để iPhone không tự phóng to khi gõ */
+input[type=text],textarea{width:100%;border-radius:14px;border:2px solid var(--line);padding:11px 13px;font-family:inherit;font-size:16px;color:var(--ink)}
+textarea{min-height:80px;resize:vertical}
+input:focus,textarea:focus{outline:none;border-color:var(--violet)}
+.cardimg{width:100%;border-radius:18px;margin-top:12px;box-shadow:0 10px 24px rgba(0,0,0,.15)}
+.hint{font-size:12.5px;color:var(--muted);text-align:center;margin-top:6px}
+.dl{display:block;text-align:center;margin-top:8px;font-weight:800;color:var(--violet)}
+/* finish */
+.trophy{font-size:72px;text-align:center;animation:bounce 1.6s ease infinite}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.finish h2{font-size:26px}
+.lines{text-align:center;font-size:15.5px;line-height:1.6;margin:10px 0 0}
+.slogan{margin:16px 0 0;text-align:center;font-weight:800;font-size:17px;color:var(--pink)}
+.stamp{margin:16px auto 0;text-align:center;font-size:12.5px;color:var(--muted);background:#f6f3ff;border-radius:99px;padding:8px 12px}
+.msgcard{margin-top:14px;border-radius:20px;padding:20px 18px;text-align:center;color:#fff;background:linear-gradient(140deg,var(--violet),var(--pink));font-weight:700;font-size:18px;line-height:1.45}
+.msgcard small{display:block;font-weight:600;font-size:12px;opacity:.85;margin-top:10px}
+.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:5}
+.confetti span{position:absolute;top:-20px;width:10px;height:14px;border-radius:3px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);width:max-content;max-width:90vw;text-align:center;background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;font-weight:600;z-index:9;animation:pop .25s}
+footer{text-align:center;color:var(--muted);font-size:12px;margin-top:26px;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section id="home">
+    <div class="hero">
+      <span class="kicker">CHẠM ĐỂ THAY ĐỔI</span>
+      <h1><span class="a">7 ngày chạm</span><br><span class="b">7 ngày thay đổi</span></h1>
+      <p>Mỗi ngày một hình thức truyền thông – một hành động nhỏ.</p>
+      <div class="ribbon">Bình đẳng bắt đầu từ chúng ta ❤️</div>
+    </div>
+    <div class="prog"><div class="row"><span>Hành trình của em</span><span id="progTxt">0/7 ngày</span></div><div class="bar"><i id="progBar"></i></div></div>
+    <div class="grid" id="grid"></div>
+    <p class="note">Hoàn thành theo khả năng · Tự nguyện · Không chấm điểm, không xếp hạng<br>Không cần cài đặt · Không cần tài khoản · Không thu thập thông tin cá nhân</p>
+  </section>
+
+  <section id="day" class="hidden">
+    <div class="top"><button class="back" id="backBtn" aria-label="Về trang chủ">←</button><span class="no" id="dayNo"></span><span class="media" id="dayMedia"></span></div>
+    <div class="panel">
+      <div class="badge" id="dayIc"></div>
+      <h2 id="dayTitle"></h2>
+      <div class="prodname" id="dayProd"></div>
+      <p class="mission" id="dayMission"></p>
+      <div id="dayBody"></div>
+      <button class="cta" id="doneBtn" disabled></button>
+    </div>
+  </section>
+
+  <section id="finish" class="hidden">
+    <div class="top"><button class="back" id="backBtn2" aria-label="Về trang chủ">←</button></div>
+    <div class="panel finish">
+      <div class="trophy">🏆</div>
+      <h2>Chúc mừng em!</h2>
+      <p class="lines">Em đã hoàn thành <b>hành trình 7 ngày chạm</b>!<br>Cảm ơn em vì đã nhận diện định kiến, biết sẻ chia, tôn trọng khác biệt và cùng lan tỏa bình đẳng.</p>
+      <div id="finalCard"></div>
+      <p class="slogan">Một hành động nhỏ hôm nay – Một thay đổi tích cực ngày mai!</p>
+      <div class="stamp">Hoàn thành theo khả năng · Tự nguyện · Không xếp hạng</div>
+      <button class="ghost" id="restart">↺ Bắt đầu lại hành trình</button>
+    </div>
+  </section>
+  <footer id="foot"></footer>
+</div>
+
+<script>
+/* ====== CẤU HÌNH ====== */
+const TEAM = { ten_doi: "", truong: "Vũ Cẩm Tú · Trần Khánh Huyền · Đỗ Hoàng Triệu Mẫn – Lớp 9A4, Trường THCS Nguyễn Trãi, xã Đinh Văn Lâm Hà, tỉnh Lâm Đồng" };
+/* Khi đội quay xong video thật, đặt file .mp4 cùng thư mục với trang này và ghi tên file vào đây (ví dụ "ngay02.mp4"). Để trống thì dùng video hoạt họa có sẵn. */
+const VIDEO_FILES = { d2a: "", d2b: "", d2c: "", d5: "" };
+/* Khi thu âm xong podcast, đặt file .mp3 cùng thư mục và ghi tên file vào đây (ví dụ "podcast-tap1.mp3"). */
+const AUDIO_FILES = { d6: "" };
+
+/* ====== nhân vật minh họa (vẽ bằng SVG) ====== */
+const SK='#f6d2b5', HAIR='#2a1d1a', NAVY='#2c3e6b';
+function person(o){
+  const {x=0,y=0,s=1,expr='smile',flip=false,hair='short',glasses=false,arm='down',skirt=false,sit=false,shirt='#fff',look=0}=o;
+  const ex=look*6; let face='';
+  const E={
+    smile:`<circle cx="${-14+ex}" cy="-6" r="4" fill="#222"/><circle cx="${14+ex}" cy="-6" r="4" fill="#222"/><path d="M${-12+ex} 12 Q${ex} 24 ${12+ex} 12" stroke="#7a2e2e" stroke-width="4" fill="none" stroke-linecap="round"/>`,
+    happy:`<path d="M${-20+ex} -4 Q${-14+ex} -12 ${-8+ex} -4" stroke="#222" stroke-width="4" fill="none"/><path d="M${8+ex} -4 Q${14+ex} -12 ${20+ex} -4" stroke="#222" stroke-width="4" fill="none"/><path d="M${-13+ex} 10 Q${ex} 26 ${13+ex} 10" stroke="#7a2e2e" stroke-width="4" fill="#fff" stroke-linecap="round"/>`,
+    laugh:`<path d="M${-20+ex} -6 Q${-14+ex} -12 ${-8+ex} -6" stroke="#222" stroke-width="4" fill="none"/><path d="M${8+ex} -6 Q${14+ex} -12 ${20+ex} -6" stroke="#222" stroke-width="4" fill="none"/><path d="M${-14+ex} 8 Q${ex} 30 ${14+ex} 8 Z" fill="#7a2e2e"/>`,
+    sad:`<path d="M${-21+ex} -7 L${-8+ex} -13" stroke="#222" stroke-width="3.5" stroke-linecap="round"/><path d="M${21+ex} -7 L${8+ex} -13" stroke="#222" stroke-width="3.5" stroke-linecap="round"/><circle cx="${-14+ex}" cy="0" r="3.5" fill="#222"/><circle cx="${14+ex}" cy="0" r="3.5" fill="#222"/><path d="M${-10+ex} 19 Q${ex} 11 ${10+ex} 19" stroke="#7a2e2e" stroke-width="4" fill="none" stroke-linecap="round"/>`,
+    cry:`<path d="M${-21+ex} -7 L${-8+ex} -13" stroke="#222" stroke-width="3.5" stroke-linecap="round"/><path d="M${21+ex} -7 L${8+ex} -13" stroke="#222" stroke-width="3.5" stroke-linecap="round"/><path d="M${-18+ex} 0 Q${-14+ex} -4 ${-10+ex} 0" stroke="#222" stroke-width="3" fill="none"/><path d="M${10+ex} 0 Q${14+ex} -4 ${18+ex} 0" stroke="#222" stroke-width="3" fill="none"/><path d="M${-14+ex} 4 Q${-17+ex} 14 ${-14+ex} 18 Q${-11+ex} 14 ${-14+ex} 4" fill="#5ab8f0"/><path d="M${-10+ex} 20 Q${ex} 12 ${10+ex} 20" stroke="#7a2e2e" stroke-width="4" fill="none"/>`,
+    worry:`<circle cx="${-14+ex}" cy="-4" r="4" fill="#222"/><circle cx="${14+ex}" cy="-4" r="4" fill="#222"/><path d="M${-22+ex} -13 L${-8+ex} -18" stroke="#222" stroke-width="3.5" stroke-linecap="round"/><path d="M${22+ex} -13 L${8+ex} -18" stroke="#222" stroke-width="3.5" stroke-linecap="round"/><path d="M${-8+ex} 16 Q${ex} 12 ${8+ex} 16" stroke="#7a2e2e" stroke-width="4" fill="none"/>`,
+    shy:`<path d="M${-20+ex} -4 L${-8+ex} -4" stroke="#222" stroke-width="4"/><path d="M${8+ex} -4 L${20+ex} -4" stroke="#222" stroke-width="4"/><ellipse cx="${-22+ex}" cy="8" rx="7" ry="4" fill="#f29b9b"/><ellipse cx="${22+ex}" cy="8" rx="7" ry="4" fill="#f29b9b"/><path d="M${-7+ex} 16 Q${ex} 20 ${7+ex} 16" stroke="#7a2e2e" stroke-width="4" fill="none"/>`
+  };
+  face=E[expr]||E.smile;
+  let hb='',hf='';
+  if(hair==='long'){hb=`<path d="M-48 -10 Q-52 -62 0 -64 Q52 -62 48 -10 L50 60 Q30 70 22 40 L-22 40 Q-30 70 -50 60 Z" fill="${HAIR}"/>`;hf=`<path d="M-44 -18 Q-40 -60 0 -60 Q40 -60 44 -18 Q20 -40 -6 -36 Q-26 -34 -44 -18Z" fill="${HAIR}"/>`}
+  if(hair==='pony'){hb=`<ellipse cx="44" cy="-30" rx="16" ry="30" fill="${HAIR}" transform="rotate(25 44 -30)"/>`;hf=`<path d="M-44 -14 Q-42 -62 0 -62 Q42 -62 44 -14 Q14 -42 -44 -14Z" fill="${HAIR}"/>`}
+  if(hair==='bob'){hf=`<path d="M-48 20 Q-56 -64 0 -64 Q56 -64 48 20 L36 20 Q40 -30 0 -34 Q-40 -30 -36 20Z" fill="${HAIR}"/>`}
+  if(hair==='short'){hf=`<path d="M-45 -10 Q-48 -64 0 -64 Q48 -64 45 -10 Q38 -36 10 -40 Q-20 -44 -45 -10Z" fill="${HAIR}"/>`}
+  if(hair==='spiky'){hf=`<path d="M-45 -8 L-46 -40 L-30 -56 L-22 -70 L-6 -60 L6 -74 L18 -60 L34 -66 L38 -48 L46 -40 L45 -8 Q30 -38 0 -40 Q-28 -38 -45 -8Z" fill="${HAIR}"/>`}
+  const gl=glasses?`<g stroke="#333" stroke-width="3" fill="rgba(255,255,255,.2)"><circle cx="${-14+ex}" cy="-5" r="11"/><circle cx="${14+ex}" cy="-5" r="11"/></g>`:'';
+  const A={down:`<path d="M-40 80 L-50 150" stroke="${SK}" stroke-width="16" stroke-linecap="round"/><path d="M40 80 L50 150" stroke="${SK}" stroke-width="16" stroke-linecap="round"/>`,
+    up:`<path d="M-40 80 L-50 150" stroke="${SK}" stroke-width="16" stroke-linecap="round"/><path d="M40 80 L66 6" stroke="${SK}" stroke-width="16" stroke-linecap="round"/>`,
+    both:`<path d="M-40 80 L-66 6" stroke="${SK}" stroke-width="16" stroke-linecap="round"/><path d="M40 80 L66 6" stroke="${SK}" stroke-width="16" stroke-linecap="round"/>`,
+    point:`<path d="M-40 80 L-50 150" stroke="${SK}" stroke-width="16" stroke-linecap="round"/><path d="M40 80 L96 70" stroke="${SK}" stroke-width="16" stroke-linecap="round"/>`,
+    ball:`<path d="M-40 80 L-20 120" stroke="${SK}" stroke-width="16" stroke-linecap="round"/><path d="M40 80 L20 120" stroke="${SK}" stroke-width="16" stroke-linecap="round"/><circle cx="0" cy="128" r="26" fill="#fff" stroke="#222" stroke-width="3"/><path d="M0 112 l12 9 -5 14 h-14 l-5 -14z" fill="#222"/>`,
+    dance:`<path d="M-40 80 L-80 30" stroke="${SK}" stroke-width="16" stroke-linecap="round"/><path d="M40 80 L86 100" stroke="${SK}" stroke-width="16" stroke-linecap="round"/>`,
+    face:`<path d="M-40 80 L-22 20" stroke="${SK}" stroke-width="16" stroke-linecap="round"/><path d="M40 80 L22 20" stroke="${SK}" stroke-width="16" stroke-linecap="round"/>`};
+  const legs=sit?'':(skirt?`<path d="M-40 150 L40 150 L52 200 L-52 200Z" fill="${NAVY}"/><path d="M-22 200 L-22 260" stroke="${SK}" stroke-width="16"/><path d="M22 200 L22 260" stroke="${SK}" stroke-width="16"/>`:`<path d="M-38 150 L-30 260" stroke="${NAVY}" stroke-width="30"/><path d="M38 150 L30 260" stroke="${NAVY}" stroke-width="30"/>`);
+  const chair=sit?`<g><path d="M-50 150 H60 L64 200 H-40" stroke="${NAVY}" stroke-width="28" fill="none"/><circle cx="-10" cy="215" r="52" fill="none" stroke="#444" stroke-width="9"/><circle cx="-10" cy="215" r="6" fill="#444"/><circle cx="70" cy="250" r="16" fill="none" stroke="#444" stroke-width="6"/><path d="M-60 70 V160" stroke="#666" stroke-width="7"/><path d="M60 200 L70 236" stroke="#666" stroke-width="6"/></g>`:'';
+  return `<g transform="translate(${x} ${y}) scale(${flip?-s:s} ${s})">${legs}${chair}
+   <path d="M-46 64 Q0 50 46 64 L44 156 L-44 156Z" fill="${shirt}" stroke="#ddd" stroke-width="2"/><path d="M-16 60 L0 92 L16 60 L8 60 L0 74 L-8 60Z" fill="#e23b3b"/>
+   ${A[arm]||A.down}<rect x="-12" y="40" width="24" height="22" fill="${SK}"/>${hb}<ellipse cx="0" cy="0" rx="44" ry="48" fill="${SK}"/>
+   <g transform="scale(${flip?-1:1} 1)">${face}</g>${gl}${hf}</g>`;
+}
+const G=o=>person({hair:'pony',skirt:true,...o}), G2=o=>person({hair:'long',skirt:true,...o}), GB=o=>person({hair:'bob',skirt:true,...o});
+const B=o=>person({hair:'short',...o}), BS=o=>person({hair:'spiky',...o}), BG=o=>person({hair:'short',glasses:true,...o});
+const scene=(inner,bg='#eaf6ff',ground='#cfe8c8')=>`<svg viewBox="0 0 400 240" class="ill"><rect width="400" height="240" fill="${bg}"/><rect y="180" width="400" height="60" fill="${ground}"/>${inner}</svg>`;
+const ROOM='#fbe9c8', FLOOR='#e3c49c';
+const goal=`<g><path d="M300 90 H390 V180" stroke="#fff" stroke-width="6" fill="none"/><path d="M300 90 V180" stroke="#fff" stroke-width="6"/><path d="M304 94 H386 V178 H304Z" fill="none" stroke="#fff" stroke-width="1" stroke-dasharray="4 4" opacity=".7"/></g>`;
+const robot=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-60" y="-40" width="120" height="70" rx="12" fill="#9aa7b8" stroke="#56606e" stroke-width="4"/><rect x="-40" y="-28" width="80" height="34" rx="6" fill="#2b3442"/><circle cx="-18" cy="-11" r="8" fill="#5ef0ff"/><circle cx="18" cy="-11" r="8" fill="#5ef0ff"/><circle cx="-42" cy="36" r="16" fill="#333"/><circle cx="42" cy="36" r="16" fill="#333"/><circle cx="0" cy="-58" r="8" fill="#ef4f8a"/><rect x="-6" y="-56" width="12" height="18" fill="#56606e"/></g>`;
+const ILL={
+  football: scene(`${goal}${G({x:120,y:95,s:.42,expr:'sad',arm:'ball'})}${BS({x:240,y:95,s:.42,expr:'laugh',arm:'point',flip:true})}`,'#bfe6ff','#8fd18a'),
+  emotion: scene(`${B({x:150,y:95,s:.42,expr:'cry',arm:'face'})}${BG({x:260,y:95,s:.42,expr:'smile',arm:'point',flip:true})}`,ROOM,FLOOR),
+  chores: scene(`<rect x="40" y="70" width="140" height="80" fill="#fff" stroke="#ccc"/><path d="M70 100 h80 M70 120 h60" stroke="#9cc" stroke-width="6"/>${B({x:130,y:95,s:.42,expr:'happy',arm:'up'})}${G2({x:260,y:95,s:.42,expr:'happy',arm:'up'})}`,ROOM,FLOOR),
+  robot: scene(`${robot(300,150,.7)}${GB({x:150,y:95,s:.42,expr:'happy',arm:'point'})}`,ROOM,FLOOR),
+  school: scene(`<rect x="230" y="60" width="150" height="120" fill="#ffe08a" stroke="#c9a640" stroke-width="4"/><path d="M220 62 L305 20 L390 62Z" fill="#e25b4a"/><rect x="290" y="120" width="30" height="60" fill="#8a5a2e"/><text x="252" y="100" font-size="18" font-weight="800" fill="#7a4a10" font-family="sans-serif">TRƯỜNG</text>${G2({x:120,y:95,s:.42,expr:'sad',arm:'down'})}`,'#cdeaff','#9fd28f'),
+  math: scene(`<rect x="210" y="40" width="170" height="110" fill="#2f5d4a" stroke="#7a5a3a" stroke-width="6"/><text x="228" y="85" font-size="26" fill="#e9f5ec" font-family="sans-serif">x² + 2x = 8</text><text x="228" y="125" font-size="22" fill="#ffd45c" font-family="sans-serif">x = 2 ✓</text>${G({x:120,y:95,s:.42,expr:'happy',arm:'up'})}`,ROOM,FLOOR)
+};
+
+/* ====== animated "video" scenes ====== */
+const V2=[ // Ngày 02 – Video 1: Lan và bóng đá (không có lời động viên – học sinh tự chọn)
+  {d:4.5,cap:'Lan rất thích bóng đá, nhưng chưa dám vào câu lạc bộ.',draw:t=>`${goal}${BS({x:330,y:100,s:.32,expr:'happy',arm:'up',flip:true})}${B({x:260,y:100,s:.32,expr:'happy'})}<circle cx="${290+Math.sin(t*3)*20}" cy="${195}" r="9" fill="#fff" stroke="#222" stroke-width="2"/>${G({x:90,y:95,s:.42,expr:'sad',arm:'ball'})}`},
+  {d:4.5,cap:'Lan: “Mình muốn tham gia lắm… nhưng sợ bị các bạn trêu.”',draw:t=>`${goal}${G({x:110,y:95,s:.42,expr:'worry',arm:'ball'})}<g transform="translate(150 20)"><rect width="150" height="44" rx="14" fill="#fff" stroke="#222" stroke-width="2"/><text x="14" y="28" font-size="15" font-weight="700" font-family="sans-serif">Sợ bị trêu…</text></g>`},
+  {d:5,cap:'Em là bạn của Lan. Em sẽ nói gì với Lan?',draw:t=>`${goal}${G({x:110,y:95,s:.42,expr:'worry',arm:'ball'})}${BG({x:Math.max(250,340-t*60),y:95,s:.42,expr:'smile',flip:true})}<g transform="translate(300 6)"><rect width="56" height="50" rx="16" fill="#fff" stroke="#222" stroke-width="2"/><text x="17" y="36" font-size="30" font-weight="900" fill="#ef4f8a" font-family="sans-serif">?</text></g>`}
+];
+const V2BG=['#bfe6ff','#8fd18a'];
+const V2B=[ // Video 2: Nam khóc vì điểm kém
+  {d:4.5,cap:'Nam nhận bài kiểm tra bị điểm kém, buồn đến bật khóc.',draw:t=>`<rect x="240" y="120" width="70" height="50" fill="#fff" stroke="#999" stroke-width="2" transform="rotate(-8 275 145)"/><text x="258" y="155" font-size="26" font-weight="900" fill="#c0262d" font-family="sans-serif">4</text>${B({x:140,y:95,s:.42,expr:'cry',arm:'face'})}`},
+  {d:4.5,cap:'Một bạn trêu: “Con trai mà khóc à? Yếu thế!”',draw:t=>`${B({x:110,y:95,s:.42,expr:'cry',arm:'face'})}${BS({x:280,y:95,s:.42,expr:'laugh',arm:'point',flip:true})}<g transform="translate(170 10)"><rect width="200" height="44" rx="14" fill="#fff" stroke="#222" stroke-width="2"/><text x="12" y="28" font-size="14" font-weight="700" font-family="sans-serif">Con trai mà khóc à?</text></g>`},
+  {d:5,cap:'Em ngồi cạnh Nam. Em sẽ nói gì với Nam?',draw:t=>`${B({x:120,y:95,s:.42,expr:'cry',arm:'face'})}${BG({x:Math.max(250,340-t*60),y:95,s:.42,expr:'smile',flip:true})}<g transform="translate(300 6)"><rect width="56" height="50" rx="16" fill="#fff" stroke="#222" stroke-width="2"/><text x="17" y="36" font-size="30" font-weight="900" fill="#ef4f8a" font-family="sans-serif">?</text></g>`}
+];
+const V2C=[ // Video 3: Linh và đội robot
+  {d:4.5,cap:'Lớp tuyển thành viên đội robot. Linh rất muốn, nhưng ngập ngừng…',draw:t=>`<rect x="230" y="40" width="150" height="120" fill="#fffdf4" stroke="#c99a6b" stroke-width="6"/><text x="242" y="70" font-size="13" font-weight="800" fill="#c0262d" font-family="sans-serif">TUYỂN ĐỘI ROBOT</text><path d="M245 95 h110 M245 115 h110 M245 135 h80" stroke="#9db0d8" stroke-width="3"/>${G({x:130,y:95,s:.42,expr:'worry'})}`},
+  {d:4.5,cap:'Linh: “Mình là con gái… liệu có được không nhỉ?”',draw:t=>`${G({x:130,y:95,s:.42,expr:'worry',arm:'face'})}<g transform="translate(190 14)"><rect width="190" height="44" rx="14" fill="#fff" stroke="#222" stroke-width="2"/><text x="12" y="28" font-size="14" font-weight="700" font-family="sans-serif">Liệu có được không…</text></g>`},
+  {d:5,cap:'Em đứng cạnh Linh. Em sẽ nói gì với Linh?',draw:t=>`${G({x:120,y:95,s:.42,expr:'worry'})}${GB({x:Math.max(250,340-t*60),y:95,s:.42,expr:'smile',flip:true})}<g transform="translate(300 6)"><rect width="56" height="50" rx="16" fill="#fff" stroke="#222" stroke-width="2"/><text x="17" y="36" font-size="30" font-weight="900" fill="#ef4f8a" font-family="sans-serif">?</text></g>`}
+];
+const ROOMBG=['#fbe9c8','#e3c49c'];
+const V5=[ // Ngày 05 – Không ai bị bỏ lại
+  {d:5,cap:'Lớp chuẩn bị đi trải nghiệm khoa học ở vườn trường. Huy đi xe lăn.',draw:t=>`${person({x:110,y:80,s:.38,hair:'short',expr:'happy',sit:true})}${G({x:230,y:85,s:.38,expr:'happy',arm:'up'})}${BS({x:320,y:85,s:.38,expr:'happy'})}`},
+  {d:5,cap:'Một bạn nói: “Thôi Huy ở lại lớp đi, đi theo chỉ làm chậm cả nhóm.”',draw:t=>`${person({x:110,y:80,s:.38,hair:'short',expr:'sad',sit:true})}${BS({x:260,y:85,s:.38,expr:'smile',arm:'point',flip:true})}<g transform="translate(190 8)"><rect width="200" height="44" rx="14" fill="#fff" stroke="#222" stroke-width="2"/><text x="12" y="28" font-size="14" font-weight="700" font-family="sans-serif">Huy ở lại lớp đi…</text></g>`},
+  {d:5,cap:'Rào cản không chỉ là bậc thềm, lối đi hẹp – mà còn là những câu nói.',draw:t=>`<rect x="220" y="150" width="180" height="30" fill="#b9a58c"/><rect x="250" y="125" width="150" height="25" fill="#a89276"/><text x="250" y="110" font-size="16" font-weight="800" fill="#c0262d" font-family="sans-serif">⚠ Bậc thềm</text>${person({x:110,y:80,s:.38,hair:'short',expr:'worry',sit:true})}`},
+  {d:5,cap:'Nếu em ở trong nhóm, em sẽ làm gì để Huy cùng tham gia?',draw:t=>`${person({x:200,y:80,s:.38,hair:'short',expr:'worry',sit:true})}<text x="${300}" y="${80+Math.sin(t*3)*4}" font-size="54" font-weight="900" fill="#ef4f8a" font-family="sans-serif">?</text>`}
+];
+const V5BG=['#d8f0d8','#a9d68f'];
+
+/* ====== DỮ LIỆU 7 NGÀY ====== */
+const DAYS=[
+ {id:1,ic:'🔍',title:'Nhận diện định kiến',media:'📖 Sách lật',prod:'Sách lật “5 lớp định kiến”',mission:'Lật 5 trang sách, nhận ra đâu là định kiến giới.',done:'Mình đã nhận diện →',
+  blocks:[
+   {type:'flipbook',title:'Đọc sách lật',pages:[
+     {ill:'football',q:'“Con gái thì không nên chơi bóng đá, môn này dành cho con trai!”',a:'dk',why:'Câu nói giới hạn sở thích và khả năng chỉ vì giới tính. Bóng đá dành cho tất cả những ai yêu thích.'},
+     {ill:'emotion',q:'“Con trai cũng có quyền thể hiện cảm xúc.”',a:'bd',why:'Ai cũng có cảm xúc và có quyền bộc lộ cảm xúc.'},
+     {ill:'chores',q:'“Việc nhà là trách nhiệm của tất cả thành viên.”',a:'bd',why:'Việc nhà nên được chia sẻ công bằng giữa mọi người trong gia đình.'},
+     {ill:'robot',q:'“Con gái không hợp với ngành kỹ thuật.”',a:'dk',why:'Khả năng sáng tạo, kỹ thuật không được quyết định bởi giới tính.'},
+     {ill:'school',q:'“Con gái học nhiều làm gì, nghỉ học sớm phụ giúp gia đình là được.”',a:'dk',why:'Bạn nữ nào, ở vùng miền nào cũng có quyền được học tập như bạn nam.'}]},
+   {type:'learn',title:'Điều cần nhớ',html:'<h4>Định kiến giới là gì?</h4>Là suy nghĩ cố định rằng con trai hay con gái “phải” hoặc “không thể” làm điều gì đó – chỉ vì giới tính.<ul><li>Mẹo nhận ra: tự hỏi <b>“Câu này có giới hạn ai đó chỉ vì giới tính không?”</b></li><li>Năng lực, sở thích, cảm xúc không chia theo giới tính.</li></ul>'},
+   {type:'classify',title:'Thử thách nhanh',q:'“Con trai mới giỏi Toán.”',ill:'math',a:'dk',why:'Bạn nữ hay bạn nam đều có thể giỏi Toán nếu được học tập và khích lệ như nhau.'},
+   {type:'commit',title:'Hành động hôm nay',q:'Khi nghe một câu nói định kiến, hôm nay mình sẽ:',options:['Tự hỏi: câu này có giới hạn ai vì giới tính không?','Không nhắc lại, không hùa theo câu nói đó.','Kể cho một người bạn nghe điều mình vừa học.']}
+  ]},
+ {id:2,ic:'💗',title:'Khích lệ bạn bè',media:'🎬 Video ngắn',prod:'Chuỗi 3 video “Một lời động viên – Một ước mơ tiếp bước”',mission:'Xem từng video, rồi chọn lời động viên phù hợp với bạn trong video.',done:'Mình đã động viên →',
+  blocks:[
+   {type:'video',title:'Video 1: Một lời động viên – Một ước mơ tiếp bước',scenes:V2,bg:V2BG,file:'d2a'},
+   {type:'quiz',title:'Em sẽ nói gì với Lan?',situation:'Lan muốn vào câu lạc bộ bóng đá nhưng sợ bị trêu. Lời nào giúp Lan tự tin?',options:['“Con gái đá bóng làm gì cho mệt, thôi đi.”','“Bạn cứ thử đi, mình tin bạn làm được! Mình đi tập cùng bạn nhé.”','“Tùy bạn, mình không biết đâu.”'],correct:1,hint:'Hãy chọn lời nói giúp Lan tự tin, không phải lời làm bạn ấy chùn bước.',fb:'Một lời động viên có thể giúp bạn dám theo đuổi ước mơ.'},
+   {type:'video',title:'Video 2: Con trai cũng được khóc',scenes:V2B,bg:ROOMBG,file:'d2b'},
+   {type:'quiz',title:'Em sẽ nói gì với Nam?',situation:'Nam đang khóc vì bị điểm kém, lại còn bị trêu “con trai mà khóc à?”. Em sẽ nói gì?',options:['“Buồn thì cứ khóc, không sao đâu. Mình cùng ôn bài nhé!”','“Con trai mà khóc, xấu hổ quá!”','“Kệ cậu ấy, chuyện của cậu ấy mà.”'],correct:0,hint:'Ai cũng có cảm xúc. Hãy chọn lời nói giúp Nam thấy được ở bên và được tôn trọng.',fb:'Ở bên bạn lúc bạn buồn cũng là một lời động viên.'},
+   {type:'video',title:'Video 3: Linh và đội robot',scenes:V2C,bg:ROOMBG,file:'d2c'},
+   {type:'quiz',title:'Em sẽ nói gì với Linh?',situation:'Linh muốn vào đội robot nhưng ngập ngừng: “Mình là con gái… liệu có được không?”. Em sẽ nói gì?',options:['“Robot là việc của con trai, thôi đừng.”','“Để xem bọn con trai có nhận không đã.”','“Cậu vẽ sơ đồ mạch giỏi lắm! Ghi tên đi, tớ ủng hộ!”'],correct:2,hint:'Năng lực không chia theo giới tính. Hãy chọn lời giúp Linh tin vào chính mình.',fb:'Tin vào bạn – bạn sẽ tin vào chính mình.'},
+   {type:'learn',title:'Điều cần nhớ',html:'<h4>Một lời động viên có sức mạnh lớn</h4>Nhiều bạn từ bỏ sở thích, ước mơ không phải vì không giỏi, mà vì <b>sợ bị trêu</b> hoặc <b>tự nghĩ mình không hợp</b> vì giới tính. Một lời động viên đúng lúc giúp bạn ấy dám bước tiếp.'},
+   {type:'commit',title:'Hành động hôm nay',q:'Hôm nay mình sẽ động viên một bạn bằng câu:',options:['“Bạn cứ thử đi, mình tin bạn làm được!”','“Sở thích của bạn xứng đáng được tôn trọng!”','“Mình sẽ đi cùng bạn buổi đầu nhé!”']}
+  ]},
+ {id:3,ic:'🏠',title:'Chia sẻ việc nhà',media:'📊 Infographic tương tác',prod:'Infographic “Việc nhà – Cùng làm, cùng vui”',mission:'Xem infographic, chạm chọn việc em đã làm hoặc sẽ làm.',done:'Đánh dấu hoàn thành ✓',
+  blocks:[
+   {type:'infoPoints',title:'Xem infographic',head:'VIỆC NHÀ – CÙNG LÀM, CÙNG VUI',sub:'Ở nhà, ở lớp: ai cũng có phần việc',points:[['🧹','Việc nhà, việc lớp không chia theo giới tính.'],['🔄','Chia việc theo sức và luân phiên – ai cũng được thử.'],['🤝','Cùng làm thì nhanh hơn, vui hơn và gắn bó hơn.']]},
+   {type:'learn',title:'Điều cần nhớ',html:'<h4>Chia sẻ việc là chia sẻ yêu thương</h4>Khi mọi thành viên cùng góp sức, không ai phải làm quá nhiều – và ai cũng học được kỹ năng sống.'},
+   {type:'chores',title:'Chạm vào từng việc',items:[['🧹','Quét nhà'],['🍽️','Rửa bát'],['🧽','Lau bảng'],['🪑','Xếp bàn ghế'],['🌱','Tưới cây'],['👕','Gấp quần áo']],fb:'Việc nhà và việc lớp là trách nhiệm chung. Chia sẻ công việc là chia sẻ yêu thương.'},
+   {type:'commit',title:'Hành động hôm nay',q:'Mình sẽ rủ ai cùng làm?',options:['Rủ anh/chị/em trong nhà cùng làm.','Đề nghị bố mẹ chia việc luân phiên cho cả nhà.','Cùng các bạn trong tổ trực nhật, đổi việc cho nhau.']}
+  ]},
+ {id:4,ic:'🤝',title:'Tôn trọng khác biệt',media:'📖 Truyện tranh tương tác',prod:'Truyện tranh “Mỗi người một sắc màu”',mission:'Đọc 3 tập truyện, chọn cách ứng xử để câu chuyện có kết thúc đẹp.',done:'Mình chọn tôn trọng →',
+  blocks:[
+   {type:'comic',title:'Tập 1: Khoa thích múa',panels:[
+      {ill:scene(`${B({x:200,y:95,s:.42,expr:'happy',arm:'dance'})}<text x="40" y="70" font-size="30">🎵</text><text x="320" y="60" font-size="30">🎶</text>`,'#ffe8f3','#f3c7dc'),says:'Khoa tập bài múa cho hội diễn của lớp.',nar:'Khoa rất thích múa.'},
+      {ill:scene(`${B({x:110,y:95,s:.42,expr:'sad',arm:'down'})}${BS({x:230,y:95,s:.42,expr:'laugh',arm:'point',flip:true})}${G2({x:320,y:95,s:.42,expr:'laugh',flip:true})}`,ROOM,FLOOR),says:'“Con trai mà múa à? Điệu đà quá!” – mấy bạn cười.',nar:'Khoa buồn, định bỏ tập.'}],
+    question:'Nếu em ở đó, em sẽ…',options:['Cười theo các bạn.','Nói: “Múa đâu chia con trai, con gái. Khoa múa đẹp mà!”','Khuyên Khoa đổi sang môn khác.'],correct:1,
+    endGood:{ill:scene(`${B({x:150,y:95,s:.42,expr:'happy',arm:'dance'})}${G({x:260,y:95,s:.42,expr:'happy',arm:'both'})}`,'#ffe8f3','#f3c7dc'),says:'Khoa tự tin biểu diễn – cả lớp vỗ tay! 👏',nar:'Kết thúc đẹp: Khoa được là chính mình.'},
+    endBad:{ill:scene(`${B({x:200,y:95,s:.42,expr:'cry',arm:'face'})}`,'#e5e5ee','#cfcfdc'),says:'Khoa cất đôi giày múa và không đến buổi tập nữa…',nar:'Hãy thử chọn lại nhé!'}},
+   {type:'learn',title:'Điều cần nhớ',html:'<h4>Mỗi người một sắc màu</h4>Sở thích, kiểu tóc, trang phục không chia theo giới tính. Một lời trêu “cho vui” có thể làm người khác buồn rất lâu.'},
+   {type:'comic',title:'Tập 2: Mái tóc của Mai',panels:[
+      {ill:scene(`${person({x:200,y:95,s:.42,hair:'short',skirt:true,expr:'happy'})}`,'#e9f3ff',FLOOR),says:'Mai cắt tóc ngắn và thích mặc đồ thể thao.',nar:'Sáng thứ Hai ở lớp.'},
+      {ill:scene(`${person({x:110,y:95,s:.42,hair:'short',skirt:true,expr:'sad'})}${BS({x:260,y:95,s:.42,expr:'laugh',arm:'point',flip:true})}`,ROOM,FLOOR),says:'“Ơ, con trai giả kìa!”',nar:'Mai cúi mặt.'}],
+    question:'Em sẽ làm gì?',options:['Gọi theo các bạn cho vui.','Không gọi biệt danh đó và nói: “Ai cũng có quyền chọn kiểu tóc mình thích.”','Khuyên Mai để tóc dài cho “ra dáng con gái”.'],correct:1,
+    endGood:{ill:scene(`${person({x:150,y:95,s:.42,hair:'short',skirt:true,expr:'happy'})}${BS({x:260,y:95,s:.42,expr:'shy',flip:true})}`,'#e9f3ff',FLOOR),says:'Bạn kia: “Tớ xin lỗi, tớ chỉ nghĩ là vui thôi.”',nar:'Mai mỉm cười – được là chính mình.'},
+    endBad:{ill:scene(`${person({x:200,y:95,s:.42,hair:'short',skirt:true,expr:'cry',arm:'face'})}`,'#e5e5ee','#cfcfdc'),says:'Biệt danh lan khắp lớp, Mai không muốn đến trường…',nar:'Hãy thử chọn lại nhé!'}},
+   {type:'comic',title:'Tập 3: Hộp bút màu hồng của Bảo',panels:[
+      {ill:scene(`${B({x:200,y:95,s:.42,expr:'happy',arm:'up'})}<rect x="245" y="20" width="70" height="26" rx="8" fill="#ff8fc1" stroke="#c94f86" stroke-width="2"/>`,'#e9f3ff',FLOOR),says:'Bảo khoe hộp bút màu hồng mới mẹ tặng.',nar:'Bảo rất thích màu hồng.'},
+      {ill:scene(`${B({x:110,y:95,s:.42,expr:'shy',arm:'face'})}${BS({x:250,y:95,s:.42,expr:'laugh',arm:'point',flip:true})}${G2({x:335,y:95,s:.42,expr:'laugh',flip:true})}`,ROOM,FLOOR),says:'“Con trai mà dùng đồ màu hồng, như con gái ấy!”',nar:'Bảo xấu hổ, giấu hộp bút đi.'}],
+    question:'Nếu là em, em sẽ…',options:['Cười và gọi Bảo là “con gái”.','Nói: “Màu sắc đâu có giới tính. Hộp bút của Bảo đẹp mà!”','Khuyên Bảo đổi hộp bút màu xanh cho “đúng con trai”.'],correct:1,
+    endGood:{ill:scene(`${B({x:150,y:95,s:.42,expr:'happy',arm:'up'})}${BS({x:270,y:95,s:.42,expr:'smile',flip:true})}<rect x="185" y="20" width="70" height="26" rx="8" fill="#ff8fc1" stroke="#c94f86" stroke-width="2"/>`,'#e9f3ff',FLOOR),says:'Bạn kia: “Ừ nhỉ, đẹp thật. Cho tớ mượn bút với!”',nar:'Màu nào cũng là của tất cả mọi người.'},
+    endBad:{ill:scene(`${B({x:200,y:95,s:.42,expr:'sad'})}`,'#e5e5ee','#cfcfdc'),says:'Hôm sau, Bảo không dám mang hộp bút màu hồng đến lớp nữa…',nar:'Hãy thử chọn lại nhé!'}},
+   {type:'commit',title:'Hành động hôm nay',q:'Hôm nay mình sẽ khen một bạn vì điều bạn ấy làm tốt:',options:['“Bạn thuyết trình tự tin ghê!”','“Bạn vẽ đẹp quá, dạy mình với!”','“Cảm ơn bạn đã giảng giúp mình bài toán!”']}
+  ]},
+ {id:5,ic:'⭐',title:'Trao cơ hội – hòa nhập',media:'🎬 Video tình huống',prod:'Video “Không ai bị bỏ lại phía sau”',mission:'Xem video về bạn Huy, chọn giải pháp để bạn nào cũng được tham gia.',done:'Mình đã trao cơ hội →',
+  blocks:[
+   {type:'video',title:'Xem video tình huống (khoảng 20 giây)',scenes:V5,bg:V5BG,file:'d5'},
+   {type:'learn',title:'Điều cần nhớ',html:'<h4>Hòa nhập là cùng nhau thay đổi cách làm</h4>Để bạn nào – kể cả bạn khuyết tật, bạn ở vùng khó khăn – cũng được học tập và tham gia. <b>Hỏi bạn ấy muốn gì</b> trước khi quyết định thay.'},
+   {type:'quiz',title:'Em chọn giải pháp nào?',situation:'Lối ra vườn trường có bậc thềm. Một bạn bảo Huy ở lại lớp. Em đề xuất gì?',options:['Đồng ý, như vậy cho nhanh.','Cả nhóm chọn lối đi có dốc, hỏi Huy muốn đảm nhận phần việc nào.','Im lặng vì không phải việc của mình.'],correct:1,hint:'Hòa nhập là cùng nhau tìm cách để ai cũng tham gia được – không phải để một bạn đứng ngoài.',fb:'Một chút điều chỉnh của cả nhóm có thể mở ra cơ hội cho một bạn.'},
+   {type:'invite',title:'Hành động: mời cả nhóm',situation:'Hãy mời các bạn tham gia dự án và chia việc theo nguyện vọng.',friends:[{f:'👧',n:'Lan',r:'muốn lắp mạch điện'},{f:'👦',n:'Minh',r:'muốn vẽ poster'},{f:'🧑‍🦽',n:'Huy',r:'muốn ghi chép, thuyết trình'}]}
+  ]},
+ {id:6,ic:'📣',title:'Dũng cảm lên tiếng',media:'🖼️ Tình huống bằng tranh',prod:'Tranh tình huống “Nếu là em, em sẽ làm gì?”',mission:'Xem 3 bức tranh, tự viết cách em sẽ xử lý tình huống, rồi nghe podcast “Chạm để nói”.',done:'Mình đã lên tiếng →',
+  blocks:[
+   {type:'askpic',title:'3 tình huống – Nếu là em, em sẽ làm gì?',items:[
+     {ill:scene(`${B({x:110,y:95,s:.42,expr:'cry',arm:'face'})}${BS({x:250,y:95,s:.42,expr:'laugh',arm:'point',flip:true})}${G2({x:340,y:95,s:.42,expr:'laugh',flip:true})}<g transform="translate(165 8)"><rect width="225" height="40" rx="14" fill="#fff" stroke="#222" stroke-width="2"/><text x="10" y="26" font-size="13" font-weight="700" font-family="sans-serif">Con trai mà khóc thì yếu đuối!</text></g>`,ROOM,FLOOR),
+      cap:'Tình huống 1 – Trong lớp học',text:'Một bạn nam khóc vì buồn chuyện gia đình. Vài bạn chỉ trỏ: “Con trai mà khóc thì yếu đuối lắm!”',
+      tip:'Bình tĩnh lên tiếng: “Ai cũng có cảm xúc, chúng ta nên tôn trọng nhau.” Rồi đến ngồi cạnh, hỏi thăm bạn ấy.'},
+     {ill:scene(`<rect x="20" y="40" width="130" height="80" fill="#2f5d4a" stroke="#7a5a3a" stroke-width="5"/><text x="30" y="70" font-size="12" fill="#e9f5ec" font-family="sans-serif">TRỰC NHẬT</text><text x="30" y="90" font-size="11" fill="#ffd45c" font-family="sans-serif">Nữ: quét, lau</text><text x="30" y="108" font-size="11" fill="#ffd45c" font-family="sans-serif">Nam: khiêng ghế</text>${G({x:200,y:95,s:.4,expr:'worry',arm:'point'})}<rect x="250" y="150" width="50" height="40" fill="#a8743f"/>${B({x:330,y:95,s:.4,expr:'worry',flip:true})}`,ROOM,FLOOR),
+      cap:'Tình huống 2 – Chia việc trực nhật',text:'Bảng phân công ghi: bạn nữ quét, lau; bạn nam khiêng ghế. Có bạn nữ muốn khiêng ghế, có bạn nam muốn lau bàn nhưng ngại nói.',
+      tip:'Lên tiếng với người lớn cần lễ phép và có đề xuất: “Thưa cô, chúng em có thể chia việc theo nguyện vọng và luân phiên được không ạ?”'},
+     {ill:scene(`<rect x="150" y="10" width="120" height="215" rx="16" fill="#1b1b22"/><rect x="158" y="24" width="104" height="186" rx="8" fill="#e9f3ff"/><rect x="164" y="34" width="80" height="44" rx="8" fill="#ffc9e0"/><text x="172" y="62" font-size="11" font-weight="700" font-family="sans-serif">Ảnh chế 🎀</text><rect x="164" y="86" width="60" height="22" rx="8" fill="#fff"/><text x="170" y="102" font-size="12">😂😂😂</text><rect x="164" y="114" width="60" height="22" rx="8" fill="#fff"/><text x="170" y="130" font-size="12">😂😂</text><rect x="164" y="142" width="80" height="22" rx="8" fill="#fff"/><text x="170" y="158" font-size="11" font-family="sans-serif">“ẻo lả” 😂</text>${B({x:70,y:95,s:.4,expr:'sad'})}${G({x:340,y:95,s:.4,expr:'worry',flip:true})}`,'#eef0ff','#d6d9f0'),
+      cap:'Tình huống 3 – Trong nhóm chat của lớp',text:'Một bạn đăng ảnh chế trêu bạn nam là “ẻo lả” vì thích màu hồng. Nhiều bạn thả biểu tượng cười.',
+      tip:'Không thả cười, không chia sẻ. Nhắn nhẹ nhàng: “Trêu vậy làm bạn buồn đấy, mình gỡ ảnh đi nhé”, rồi nhắn riêng hỏi thăm bạn. Nếu việc trêu chọc kéo dài, báo thầy cô hoặc bố mẹ.'}]},
+   {type:'learn',title:'4 bước lên tiếng tử tế',html:'<h4>Gợi ý ghi nhớ</h4><ul style="margin-top:0"><li><b>Nhận diện</b> lời nói, hành động thiếu công bằng.</li><li><b>Bình tĩnh lên tiếng</b> – ngắn gọn, tôn trọng.</li><li><b>Bảo vệ</b> người bị ảnh hưởng – đứng cạnh, hỏi thăm.</li><li><b>Tìm người đáng tin cậy</b> – thầy cô, bố mẹ – nếu kéo dài.</li></ul>'},
+   {type:'podcast',title:'🎙️ Nghe podcast',file:'d6',name:'Chạm để nói',ep:'Tập 1 · Câu nói mà bạn từng nghe · 5–6 phút',parts:[['0:00','Mở đầu – lời chào của nhóm'],['0:30','Câu chuyện: những câu nói định kiến tụi mình từng nghe'],['2:00','Tiếng nói bạn bè: câu nói định kiến bạn nghe nhiều nhất?'],['3:30','Góc thầy cô: vì sao ai cũng nên có phần việc và tiếng nói'],['4:30','Thử thách: lên tiếng bình tĩnh, tôn trọng'],['5:30','Kết: Chạm để thay đổi – bình đẳng bắt đầu từ chúng ta!']]}
+  ]},
+ {id:7,ic:'🌏',title:'Lan tỏa bình đẳng',media:'🖼️ Thẻ thông điệp',prod:'Poster “Thông điệp của tôi – Thay đổi của chúng ta”',mission:'Tự thiết kế thẻ thông điệp bình đẳng của riêng em để chia sẻ.',done:'Hoàn thành hành trình 🎉',
+  blocks:[
+   {type:'gallery',title:'Xem thẻ mẫu'},
+   {type:'learn',title:'Điều cần nhớ',html:'<h4>Em cũng là người làm truyền thông</h4>Mỗi thông điệp em chia sẻ là một lần bình đẳng được lan xa hơn. Chia sẻ là <b>tự nguyện</b> – thẻ chỉ được tạo trên máy của em.'},
+   {type:'cardmaker',title:'Thiết kế thẻ của em',options:['Bình đẳng bắt đầu từ cách chúng ta đối xử với nhau.','Không giới hạn ước mơ bởi giới tính.','Tôn trọng, sẻ chia, cùng phát triển.']},
+   {type:'cardout',title:'Lưu và chia sẻ'}
+  ]}
+];
+
+/* ====== state ====== */
+const KEY='chamdethaydoi_v2';
+let state={done:{},card:null};
+try{const s=JSON.parse(localStorage.getItem(KEY)); if(s&&s.done) state=Object.assign(state,s);}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}};
+const $=s=>document.querySelector(s);
+const el=(tag,cls,html)=>{const e=document.createElement(tag); if(cls) e.className=cls; if(html!=null) e.innerHTML=html; return e;};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+function show(id){["home","day","finish"].forEach(s=>$("#"+s).classList.toggle("hidden",s!==id)); window.scrollTo(0,0);}
+function toast(t){const d=el('div','toast',t); document.body.appendChild(d); setTimeout(()=>d.remove(),1800);}
+const scrollTo=(e)=>setTimeout(()=>e&&e.scrollIntoView({behavior:'smooth',block:'center'}),60);
+
+/* ====== home ====== */
+function renderHome(){
+  const n=Object.keys(state.done).length;
+  $("#progTxt").textContent=n+"/7 ngày"; $("#progBar").style.width=(n/7*100)+"%";
+  const g=$("#grid"); g.innerHTML="";
+  DAYS.forEach((d,i)=>{
+    const t=el("button","tile"+(state.done[d.id]?" is-done":"")+(i===6?" wide":""));
+    t.innerHTML=(state.done[d.id]?'<span class="done">✓</span>':'')+(i===6?`<div class="ic">${d.ic}</div><div><span class="no">Ngày ${pad(d.id)}</span><div class="t" style="margin-top:6px">${d.title}</div><div class="m">${d.media}</div></div>`:`<span class="no">Ngày ${pad(d.id)}</span><div class="ic">${d.ic}</div><div class="t">${d.title}</div><div class="m">${d.media}</div>`);
+    t.onclick=()=>openDay(d); g.appendChild(t);
+  });
+  if(n===7){const f=el("button","finishBtn","🎉 Xem thẻ thông điệp của em"); f.onclick=openFinish; g.appendChild(f);}
+  const team=[TEAM.ten_doi&&("Đội "+TEAM.ten_doi),TEAM.truong].filter(Boolean).join(" – ");
+  $("#foot").innerHTML="Sản phẩm dự thi Sân chơi “Thanh thiếu niên kiến tạo thay đổi vì bình đẳng giới thông qua sáng kiến và truyền thông số”"+(team?"<br>"+esc(team):"")+"<br>Hình minh họa vẽ bằng mã, có sự hỗ trợ của AI.";
+}
+
+/* ====== day ====== */
+let stopFns=[];
+function openDay(d){
+  stopFns.forEach(f=>f()); stopFns=[];
+  $("#dayNo").textContent="Ngày "+pad(d.id); $("#dayMedia").textContent=d.media; $("#dayIc").textContent=d.ic;
+  $("#dayTitle").textContent=d.title; $("#dayProd").textContent=d.prod; $("#dayMission").textContent=d.mission;
+  const body=$("#dayBody"); body.innerHTML="";
+  const cta=$("#doneBtn"); cta.textContent=d.done; cta.disabled=true; cta.className="cta"+(d.id===7?" pink":"");
+  let idx=0;
+  const run=()=>{
+    const b=d.blocks[idx];
+    const box=el('div','block'); box.innerHTML=`<div class="btitle">${esc(b.title)}</div>`;
+    body.appendChild(box);
+    if(idx>0) scrollTo(box);
+    BUILD[b.type](b,box,()=>{
+      if(idx<d.blocks.length-1 && b.type==='video'){ idx++; run(); return; }
+      if(idx<d.blocks.length-1){
+        const nx=el('button','next','Tiếp tục →');
+        nx.onclick=()=>{nx.remove(); idx++; run();};
+        box.appendChild(nx); scrollTo(nx);
+      }else{ cta.disabled=false; scrollTo(cta); }
+    },d);
+  };
+  run();
+  cta.onclick=()=>{
+    state.done[d.id]=true; save();
+    if(Object.keys(state.done).length===7){confetti(); setTimeout(openFinish,500);}
+    else{toast("Đã hoàn thành Ngày "+pad(d.id)+" ✓"); renderHome(); show("home");}
+  };
+  show("day");
+}
+
+const BUILD={
+  learn(b,box,next){box.appendChild(el('div','learn',b.html)); next();},
+
+  flipbook(b,box,next){
+    const book=el('div','book'); box.appendChild(book);
+    let i=-1, right=0;
+    const page=el('div','page'); book.appendChild(page);
+    const render=()=>{
+      page.classList.remove('flip'); void page.offsetWidth; page.classList.add('flip');
+      if(i<0){page.className='page cover flip'; page.innerHTML=`<div style="font-size:46px">📖</div><div class="big">5 LỚP<br>ĐỊNH KIẾN</div><div style="font-size:14px;opacity:.9">Sách lật · Chạm để mở</div>`; page.onclick=()=>{i=0;render();}; return;}
+      page.className='page flip'; page.onclick=null;
+      const p=b.pages[i];
+      page.innerHTML=`<div class="pgno">Trang ${i+1}/${b.pages.length}</div>${ILL[p.ill]}<div class="quote">${esc(p.q)}</div>`;
+      const row=el('div','two'); const dk=el('button','pill dk','Định kiến giới'); const bd=el('button','pill bd','Thông điệp bình đẳng'); row.append(dk,bd); page.appendChild(row);
+      const ans=k=>{dk.disabled=bd.disabled=true; const ok=k===p.a; if(ok) right++;
+        page.appendChild(el('div','fb '+(ok?'ok':'try'),`<b>${ok?'✅ Chính xác!':'🤔 Chưa đúng!'} Đáp án: ${p.a==='dk'?'Định kiến giới':'Thông điệp bình đẳng'}</b>${esc(p.why)}`));
+        if(i<b.pages.length-1){const nb=el('button','next','Lật trang →'); nb.onclick=()=>{i++;render();}; page.appendChild(nb); scrollTo(nb);}
+        else{page.appendChild(el('div','fb ok',`<b>📖 Em đã đọc hết sách!</b>Nhận đúng ${right}/${b.pages.length} câu. Cùng xem điều cần nhớ nhé.`)); next();}
+      };
+      dk.onclick=()=>ans('dk'); bd.onclick=()=>ans('bd');
+    };
+    render();
+  },
+
+  classify(b,box,next){
+    box.insertAdjacentHTML('beforeend',ILL[b.ill]+`<div class="bubble">${esc(b.q)}</div>`);
+    const row=el('div','two'); const dk=el('button','pill dk','Định kiến giới'); const bd=el('button','pill bd','Thông điệp bình đẳng'); row.append(dk,bd); box.appendChild(row);
+    const ans=k=>{dk.disabled=bd.disabled=true; const ok=k===b.a; box.appendChild(el('div','fb '+(ok?'ok':'try'),`<b>${ok?'✅ Chính xác!':'🤔 Chưa đúng!'} Đây là định kiến giới.</b>${esc(b.why)}`)); next();};
+    dk.onclick=()=>ans('dk'); bd.onclick=()=>ans('bd');
+  },
+
+  quiz(b,box,next){
+    if(b.situation) box.appendChild(el('div','bubble',esc(b.situation)));
+    const opts=el('div','opts'); const fbx=el('div'); const K='ABC';
+    b.options.forEach((o,k)=>{const btn=el('button','opt',`<span class="k">${K[k]}</span><span>${esc(o)}</span>`);
+      btn.onclick=()=>{ if(k===b.correct){opts.querySelectorAll('.opt').forEach(x=>x.disabled=true); btn.classList.add('right'); fbx.innerHTML=`<div class="fb ok"><b>✅ Lựa chọn rất đẹp!${b.step?' · '+esc(b.step):''}</b>${esc(b.fb||'')}</div>`; next();}
+        else{btn.classList.add('wrong'); btn.disabled=true; fbx.innerHTML=`<div class="fb try"><b>🤔 Thử nghĩ lại nhé!</b>${esc(b.hint)}</div>`;} scrollTo(fbx);};
+      opts.appendChild(btn);});
+    box.append(opts,fbx);
+  },
+
+  multiquiz(b,box,next){
+    let i=0;
+    const run=()=>{const it=b.items[i]; const part=el('div'); if(i>0) part.style.marginTop='18px';
+      part.appendChild(el('div','hint',`Tình huống ${i+1}/${b.items.length}`)); box.appendChild(part);
+      BUILD.quiz({...it,fb:'Em đã vận dụng: '+it.step+'.'},part,()=>{ if(i<b.items.length-1){const nb=el('button','next','Tình huống tiếp →'); nb.onclick=()=>{nb.remove();i++;run();}; part.appendChild(nb); scrollTo(nb);} else next(); });
+      scrollTo(part);};
+    run();
+  },
+
+  askpic(b,box,next){
+    let i=0;
+    const run=()=>{const it=b.items[i]; const part=el('div'); if(i>0) part.style.marginTop='22px';
+      part.innerHTML=`<div class="cpanel">${it.ill}<div class="nar">${esc(it.cap)}</div></div><div class="bubble" style="margin-top:10px">${esc(it.text)}</div><div style="font-weight:800;color:var(--pink);margin-bottom:8px">❓ Nếu là em, em sẽ làm gì?</div>`;
+      const ta=el('textarea'); ta.placeholder='Em viết cách xử lý của mình vào đây…'; ta.maxLength=300;
+      const sb=el('button','next','Gửi câu trả lời'); sb.disabled=true; sb.style.opacity=.5;
+      ta.oninput=()=>{const ok=ta.value.trim().length>=10; sb.disabled=!ok; sb.style.opacity=ok?1:.5;};
+      sb.onclick=()=>{ta.readOnly=true; sb.remove();
+        part.appendChild(el('div','fb ok',`<b>💬 Cảm ơn em đã chia sẻ cách xử lý!</b>Gợi ý thêm: ${esc(it.tip)}`));
+        if(i<b.items.length-1){const nb=el('button','next','Tình huống tiếp →'); nb.onclick=()=>{nb.remove();i++;run();}; part.appendChild(nb); scrollTo(nb);} else next();
+      };
+      part.append(ta,sb); box.appendChild(part); if(i>0) scrollTo(part);};
+    run();
+  },
+
+  podcast(b,box,next){
+    const src=AUDIO_FILES[b.file];
+    const card=el('div','info');
+    card.innerHTML=`<div style="display:flex;gap:14px;align-items:center"><div style="flex:none;width:76px;height:76px;border-radius:20px;background:linear-gradient(135deg,var(--violet),var(--pink));display:grid;place-items:center;font-size:38px">🎙️</div><div><div style="font-weight:900;font-size:20px">${esc(b.name)}</div><div style="font-size:13px;color:var(--muted);margin-top:2px">${esc(b.ep)}</div><div style="font-size:12px;color:var(--violet);font-weight:700;margin-top:4px">Thực hiện: nhóm học sinh lớp 9A4</div></div></div>`;
+    if(src){const au=el('audio'); au.controls=true; au.src=src; au.style.cssText='width:100%;margin-top:14px'; card.appendChild(au);}
+    else card.appendChild(el('div','fb try','<b>🎧 Tập 1 đang được thu âm</b>Nhóm sẽ cập nhật sớm. Em vẫn có thể hoàn thành Ngày 06.'));
+    const list=el('div'); list.style.marginTop='12px';
+    list.innerHTML='<div style="font-size:12px;font-weight:800;color:var(--violet);margin-bottom:6px">NỘI DUNG TẬP 1</div>'+b.parts.map(p=>`<div style="display:flex;gap:10px;font-size:14px;padding:6px 0;border-top:1px dashed var(--line)"><b style="flex:none;width:40px;color:var(--pink)">${p[0]}</b><span>${esc(p[1])}</span></div>`).join('');
+    card.appendChild(list); box.appendChild(card); next();
+  },
+
+  commit(b,box,next){
+    box.appendChild(el('div','bubble',esc(b.q)));
+    const opts=el('div','opts');
+    b.options.forEach(o=>{const btn=el('button','opt',`<span class="k">✓</span><span>${esc(o)}</span>`);
+      btn.onclick=()=>{opts.querySelectorAll('.opt').forEach(x=>x.classList.remove('right')); btn.classList.add('right'); if(!box.dataset.done){box.dataset.done=1; box.appendChild(el('div','fb ok','<b>💪 Cam kết của em đã sẵn sàng!</b>Hãy thực hiện hôm nay, rồi bấm hoàn thành bên dưới.')); next();}};
+      opts.appendChild(btn);});
+    box.appendChild(opts);
+  },
+
+  video(b,box,next,d){
+    if(VIDEO_FILES[b.file]){
+      const v=el('video'); v.src=VIDEO_FILES[b.file]; v.controls=true; v.playsInline=true; v.style.cssText='width:100%;border-radius:18px;background:#000';
+      v.onended=()=>{ if(!box.dataset.done){box.dataset.done=1; next();} }; box.appendChild(v);
+      const sk=el('button','ghost','Đã xem xong'); sk.onclick=()=>{ if(!box.dataset.done){box.dataset.done=1; sk.remove(); next();} }; box.appendChild(sk); return;
+    }
+    const total=b.scenes.reduce((a,s)=>a+s.d,0);
+    const pl=el('div','player'); pl.innerHTML=`<svg viewBox="0 0 400 240"></svg><div class="cap"></div><div class="ctrl"><button>▶</button><div class="pb"><i></i></div><span>0:00</span></div><div class="bigplay"><b>▶</b></div>`;
+    box.appendChild(pl);
+    const svgEl=pl.querySelector('svg'), cap=pl.querySelector('.cap'), btn=pl.querySelector('.ctrl button'), bar=pl.querySelector('.pb i'), tm=pl.querySelector('.ctrl span'), big=pl.querySelector('.bigplay');
+    let t=0, playing=false, last=0, raf=0;
+    const draw=()=>{let acc=0,s=b.scenes[0],lt=0; for(const sc of b.scenes){ if(t<acc+sc.d){s=sc;lt=t-acc;break;} acc+=sc.d; s=sc; lt=sc.d; }
+      svgEl.innerHTML=`<rect width="400" height="240" fill="${b.bg[0]}"/><rect y="180" width="400" height="60" fill="${b.bg[1]}"/>${s.draw(lt)}`;
+      cap.textContent=s.cap; bar.style.width=(t/total*100)+'%'; tm.textContent='0:'+pad(Math.floor(t));};
+    const loop=(ts)=>{ if(!playing) return; t+=(ts-last)/1000; last=ts; if(t>=total){t=total;playing=false;btn.textContent='↺';draw(); if(!box.dataset.done){box.dataset.done=1; next();} return;} draw(); raf=requestAnimationFrame(loop);};
+    const play=()=>{ if(t>=total) t=0; playing=true; big.classList.add('hidden'); btn.textContent='❚❚'; last=performance.now(); raf=requestAnimationFrame(loop);};
+    const pause=()=>{playing=false; btn.textContent='▶'; cancelAnimationFrame(raf);};
+    btn.onclick=()=>playing?pause():play(); big.onclick=play;
+    stopFns.push(pause);
+    draw();
+  },
+
+  infoPoints(b,box,next){
+    const inf=el('div','info',`<h3>${esc(b.head)}</h3><div class="sub">${esc(b.sub)}</div>`);
+    const pts=el('div','ipoints'); b.points.forEach((p,i)=>{const r=el('div','ipoint',`<span class="n">${p[0]}</span><span>${esc(p[1])}</span>`); r.style.animationDelay=(i*.35)+'s'; pts.appendChild(r);});
+    inf.appendChild(pts); box.appendChild(inf); setTimeout(next,1200);
+  },
+
+  chores(b,box,next){
+    const inf=el('div','info',`<h3>Hôm nay em thế nào?</h3><div class="sub">Chạm 1 lần: <b style="color:#22b07d">Đã làm</b> · chạm 2 lần: <b style="color:#b8860b">Sẽ làm</b></div>`);
+    const g=el('div','igrid'); const st={};
+    const sum=el('div','hint');
+    b.items.forEach((it,k)=>{const c=el('button','itile',`<span class="e">${it[0]}</span>${esc(it[1])}<span class="st">Chạm để chọn</span>`);
+      c.onclick=()=>{st[k]=((st[k]||0)+1)%3; c.className='itile'+(st[k]?' s'+st[k]:''); c.querySelector('.st').textContent=['Chạm để chọn','Đã làm ✓','Sẽ làm ★'][st[k]];
+        const a=Object.values(st).filter(v=>v===1).length, w=Object.values(st).filter(v=>v===2).length;
+        sum.textContent=`Đã làm: ${a} việc · Sẽ làm: ${w} việc`;
+        if((a+w)>0&&!box.dataset.done){box.dataset.done=1; box.appendChild(el('div','fb ok',`<b>🧹 Tuyệt vời!</b>${esc(b.fb)}`)); next();}};
+      g.appendChild(c);});
+    inf.append(g,sum); box.appendChild(inf);
+  },
+
+  comic(b,box,next){
+    const cm=el('div','comic');
+    const panel=p=>{const d=el('div','cpanel sayson',p.ill+`<div class="says">${esc(p.says)}</div>`+(p.nar?`<div class="nar">${esc(p.nar)}</div>`:'')); return d;};
+    b.panels.forEach(p=>cm.appendChild(panel(p)));
+    box.appendChild(cm);
+    box.appendChild(el('div','bubble',esc(b.question)));
+    const opts=el('div','opts'); const end=el('div'); const K='ABC';
+    b.options.forEach((o,k)=>{const btn=el('button','opt',`<span class="k">${K[k]}</span><span>${esc(o)}</span>`);
+      btn.onclick=()=>{end.innerHTML=''; end.style.marginTop='10px';
+        if(k===b.correct){opts.querySelectorAll('.opt').forEach(x=>x.disabled=true); btn.classList.add('right'); end.appendChild(panel(b.endGood)); next();}
+        else{btn.classList.add('wrong'); btn.disabled=true; end.appendChild(panel(b.endBad));}
+        scrollTo(end);};
+      opts.appendChild(btn);});
+    box.append(opts,end);
+  },
+
+  invite(b,box,next){
+    box.appendChild(el('div','bubble',esc(b.situation)));
+    const g=el('div','igrid'); let n=0;
+    b.friends.forEach(fr=>{const c=el('button','itile',`<span class="e">${fr.f}</span>${esc(fr.n)}<span class="st">${esc(fr.r)}</span>`);
+      c.onclick=()=>{ if(c.classList.contains('s1')) return; c.className='itile s1'; c.querySelector('.e').textContent='🙌'; n++;
+        if(n===b.friends.length){box.appendChild(el('div','fb ok','<b>⭐ Cả nhóm đều có phần việc!</b>Trao cơ hội công bằng giúp mỗi người khám phá và phát huy khả năng của mình.')); next();}};
+      g.appendChild(c);});
+    box.appendChild(g); box.appendChild(el('div','hint','Chạm vào cả 3 bạn'));
+  },
+
+  steps4(b,box,next){
+    const inf=el('div','info',`<h3>${esc(b.head)}</h3><div class="sub">Chạm vào từng bước để xem</div>`);
+    const list=el('div','steps4'); let opened=0;
+    b.steps.forEach((s,k)=>{const r=el('button','s4',`<span class="n">${k+1}</span><div><div class="h">${esc(s[0])}</div><div class="d hidden">${esc(s[1])}</div></div>`);
+      r.onclick=()=>{ if(r.classList.contains('open')) return; r.classList.add('open'); r.querySelector('.d').classList.remove('hidden'); opened++; if(opened===b.steps.length) next(); };
+      list.appendChild(r);});
+    inf.appendChild(list); box.appendChild(inf);
+  },
+
+  gallery(b,box,next){
+    const samples=[['#7b5cf0','#ef4f8a','Không giới hạn ước mơ bởi giới tính.','Lan, 9A4'],['#22b07d','#4db5ff','Việc nhà là việc chung của cả nhà.','Minh'],['#ff9f43','#ef4f8a','Ai cũng có quyền là chính mình.','Một bạn lớp 8']];
+    const row=el('div'); row.style.cssText='display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;-webkit-overflow-scrolling:touch;scroll-snap-type:x mandatory';
+    samples.forEach(s=>row.appendChild(el('div','',`<div style="min-width:180px;height:220px;border-radius:18px;padding:14px;color:#fff;background:linear-gradient(140deg,${s[0]},${s[1]});display:flex;flex-direction:column;justify-content:space-between;scroll-snap-align:start"><div style="font-size:11px;font-weight:800;opacity:.9">THÔNG ĐIỆP CỦA TÔI</div><div style="font-size:17px;font-weight:800;line-height:1.35">“${esc(s[2])}”</div><div style="font-size:12px;opacity:.9">— ${esc(s[3])}<br>#ChạmĐểThayĐổi</div></div>`)));
+    box.appendChild(row); box.appendChild(el('div','hint','Thẻ mẫu minh họa – tên trên thẻ là tên giả định')); setTimeout(next,600);
+  },
+
+  cardmaker(b,box,next,d){
+    const C=[['#7b5cf0','#ef4f8a'],['#22b07d','#4db5ff'],['#ff9f43','#ef4f8a'],['#2b2350','#7b5cf0']];
+    const card=state.card||{c:0,msg:'',name:''};
+    box.appendChild(el('div','hint','1. Chọn màu'));
+    const sw=el('div','swatches'); C.forEach((c,k)=>{const s=el('button','sw'+(k===card.c?' sel':'')); s.style.background=`linear-gradient(140deg,${c[0]},${c[1]})`; s.onclick=()=>{card.c=k; sw.querySelectorAll('.sw').forEach(x=>x.classList.remove('sel')); s.classList.add('sel'); upd();}; sw.appendChild(s);});
+    box.appendChild(sw);
+    box.appendChild(el('div','hint','2. Chọn hoặc tự viết thông điệp'));
+    const opts=el('div','opts'); b.options.forEach(o=>{const btn=el('button','opt',`<span class="k">💌</span><span>${esc(o)}</span>`); btn.onclick=()=>{ta.value=o; card.msg=o; opts.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel')); btn.classList.add('sel'); upd();}; opts.appendChild(btn);});
+    const ta=el('textarea'); ta.placeholder='Hoặc tự viết thông điệp của em…'; ta.maxLength=120; ta.value=card.msg; ta.style.marginTop='10px';
+    ta.oninput=()=>{card.msg=ta.value; opts.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel')); upd();};
+    box.append(opts,ta);
+    box.appendChild(el('div','hint','3. Tên hoặc biệt danh trên thẻ (không bắt buộc)'));
+    const nm=el('input'); nm.type='text'; nm.placeholder='Ví dụ: Một bạn lớp 9'; nm.maxLength=30; nm.value=card.name; nm.oninput=()=>{card.name=nm.value; upd();};
+    box.appendChild(nm);
+    const prev=el('div'); box.appendChild(prev);
+    const upd=()=>{state.card=card; save(); const c=C[card.c];
+      prev.innerHTML=card.msg.trim()?`<div style="margin-top:12px;border-radius:18px;padding:16px;color:#fff;background:linear-gradient(140deg,${c[0]},${c[1]})"><div style="font-size:11px;font-weight:800;opacity:.9">THÔNG ĐIỆP CỦA TÔI · XEM TRƯỚC</div><div style="font-size:18px;font-weight:800;margin:8px 0">“${esc(card.msg.trim())}”</div><div style="font-size:12px;opacity:.9">${card.name.trim()?'— '+esc(card.name.trim())+' · ':''}#ChạmĐểThayĐổi</div></div>`:'';
+      if(card.msg.trim()&&!box.dataset.done){box.dataset.done=1; next();}};
+    upd();
+  },
+
+  cardout(b,box,next){
+    const url=makeCard(state.card);
+    box.appendChild(el('div','',`<img class="cardimg" src="${url}" alt="Thẻ thông điệp của em"><div class="hint">Nhấn giữ vào ảnh để lưu hoặc chia sẻ.</div>${window.self===window.top?`<a class="dl" href="${url}" download="the-thong-diep.png">⬇ Tải ảnh thẻ</a>`:''}`));
+    const cp=el('button','ghost','📋 Sao chép thông điệp');
+    cp.onclick=()=>{const t='“'+state.card.msg.trim()+'” #ChạmĐểThayĐổi – Bình đẳng bắt đầu từ chúng ta'; try{navigator.clipboard.writeText(t).then(()=>toast('Đã sao chép – dán để gửi bạn bè nhé!'),()=>toast('Hãy nhấn giữ ảnh để chia sẻ'));}catch(e){toast('Hãy nhấn giữ ảnh để chia sẻ');}};
+    box.appendChild(cp); next();
+  }
+};
+
+/* ====== tạo ảnh thẻ (canvas, chỉ trên máy người dùng) ====== */
+function makeCard(card){
+  const C=[['#7b5cf0','#ef4f8a'],['#22b07d','#4db5ff'],['#ff9f43','#ef4f8a'],['#2b2350','#7b5cf0']][card.c||0];
+  const W=1080,H=1350, cv=document.createElement('canvas'); cv.width=W; cv.height=H; const x=cv.getContext('2d');
+  const g=x.createLinearGradient(0,0,W,H); g.addColorStop(0,C[0]); g.addColorStop(1,C[1]); x.fillStyle=g; x.fillRect(0,0,W,H);
+  x.globalAlpha=.12; x.fillStyle='#fff'; [[900,180,260],[160,1150,300],[980,1100,140]].forEach(c=>{x.beginPath();x.arc(c[0],c[1],c[2],0,7);x.fill();}); x.globalAlpha=1;
+  const F='system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif';
+  x.fillStyle='#fff'; x.font=`800 44px ${F}`; x.fillText('THÔNG ĐIỆP CỦA TÔI',90,170);
+  x.fillStyle='rgba(255,255,255,.85)'; x.font=`600 34px ${F}`; x.fillText('Thay đổi của chúng ta',90,225);
+  x.fillStyle='#fff'; x.font=`900 160px ${F}`; x.fillText('“',80,420);
+  x.font=`800 72px ${F}`; const words=('“'+card.msg.trim()+'”').split(/\s+/); let line='',y=520; const lines=[];
+  words.forEach(w=>{const t=line?line+' '+w:w; if(x.measureText(t).width>900){lines.push(line); line=w;} else line=t;}); lines.push(line);
+  lines.slice(0,7).forEach(l=>{x.fillText(l,90,y); y+=96;});
+  if(card.name&&card.name.trim()){x.font=`600 44px ${F}`; x.fillText('— '+card.name.trim(),90,Math.max(y+40,1060));}
+  x.fillStyle='rgba(255,255,255,.95)'; x.fillRect(90,1180,900,4);
+  x.font=`700 32px ${F}`; x.fillText('#ChạmĐểThayĐổi · Bình đẳng bắt đầu từ chúng ta',90,1250);
+  return cv.toDataURL('image/png');
+}
+
+/* ====== finish ====== */
+function openFinish(){
+  const c=state.card; $("#finalCard").innerHTML=c&&c.msg?`<img class="cardimg" src="${makeCard(c)}" alt="Thẻ thông điệp">`:`<div class="msgcard">Bình đẳng bắt đầu từ chúng ta.<small>#ChạmĐểThayĐổi</small></div>`;
+  show("finish"); confetti();
+}
+function confetti(){const c=el("div","confetti"); const cols=["#7b5cf0","#ef4f8a","#ffd45c","#22b07d","#4db5ff"];
+  for(let i=0;i<70;i++){const s=el("span"); s.style.left=Math.random()*100+"%"; s.style.background=cols[i%5]; s.style.animationDuration=(1.8+Math.random()*1.6)+"s"; s.style.animationDelay=(Math.random()*.6)+"s"; c.appendChild(s);}
+  document.body.appendChild(c); setTimeout(()=>c.remove(),4200);}
+
+$("#backBtn").onclick=$("#backBtn2").onclick=()=>{stopFns.forEach(f=>f()); renderHome(); show("home");};
+$("#restart").onclick=()=>{state={done:{},card:null}; save(); renderHome(); show("home");};
+renderHome();
+</script>
+</body>
+</html>
